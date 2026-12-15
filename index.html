@@ -1,0 +1,951 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090e1c">
+
+<title>Abhishek Behal | Data Analyst & Decision Intelligence</title>
+
+<meta name="description" content="Abhishek Behal — Data Analyst specializing in SQL, Python, Power BI, Excel and AI-powered Decision Intelligence.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #090e1c;
+  --panel: #111a2d;
+  --text: #edf4ff;
+  --muted: #a3b0c7;
+  --mint: #63e6c2;
+  --blue: #84aaff;
+  --line: rgba(171,193,225,.15);
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 80% 5%,rgba(70,126,196,.16),transparent 35%),
+    #090e1c;
+  color: var(--text);
+  font-family: Manrope, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1160px, calc(100% - 40px));
+  margin: auto;
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(9,14,28,.94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-inner {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -2px;
+}
+
+.logo span { color: var(--mint); }
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--mint); }
+
+.contact-link {
+  border: 1px solid var(--mint);
+  padding: 9px 16px;
+  border-radius: 30px;
+  color: var(--mint) !important;
+}
+
+.hero {
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  gap: 45px;
+  align-items: center;
+  padding-top: 75px;
+  padding-bottom: 80px;
+}
+
+.eyebrow {
+  font-family: "DM Mono", monospace;
+  color: var(--mint);
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  padding: 7px 13px;
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 12px var(--mint);
+}
+
+h1 {
+  font-size: clamp(48px, 7vw, 88px);
+  letter-spacing: -5px;
+  line-height: 1.05;
+  margin: 20px 0;
+}
+
+.gradient {
+  background: linear-gradient(100deg,#fff,#63e6c2,#84aaff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.lead {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 650px;
+  line-height: 1.9;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 20px;
+  border-radius: 9px;
+  font-weight: 800;
+  font-size: 13px;
+  transition: .3s;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+}
+
+.primary {
+  background: var(--mint);
+  color: #07131a;
+}
+
+.secondary {
+  border: 1px solid var(--line);
+}
+
+.socials {
+  display: flex;
+  gap: 22px;
+  margin-top: 25px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.socials a:hover { color: var(--mint); }
+
+.visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 380px;
+}
+
+.profile {
+  width: 220px;
+  height: 220px;
+  border-radius: 30px;
+  object-fit: cover;
+  position: relative;
+  z-index: 2;
+  border: 2px solid rgba(255,255,255,.2);
+  box-shadow: 0 25px 80px rgba(0,0,0,.5);
+}
+
+.orbit {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(99,230,194,.2);
+  border-radius: 50%;
+}
+
+.orbit:after {
+  content: "";
+  position: absolute;
+  inset: 35px;
+  border: 1px solid rgba(132,170,255,.2);
+  border-radius: 50%;
+}
+
+.float-card {
+  position: absolute;
+  z-index: 3;
+  padding: 13px 17px;
+  border-radius: 12px;
+  background: #111c30;
+  border: 1px solid var(--line);
+  box-shadow: 0 15px 35px rgba(0,0,0,.3);
+}
+
+.float-card strong {
+  display: block;
+  font-size: 13px;
+}
+
+.float-card small {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.card-one { top: 35px; right: 0; }
+.card-two { bottom: 45px; left: 0; }
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  margin-bottom: 100px;
+}
+
+.metric {
+  padding: 24px;
+  border-right: 1px solid var(--line);
+}
+
+.metric:last-child { border: 0; }
+
+.metric strong {
+  display: block;
+  font-size: 28px;
+  color: var(--mint);
+}
+
+.metric span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+section { padding: 30px 0 90px; }
+
+.section-title {
+  font-size: clamp(30px,4vw,45px);
+  letter-spacing: -2px;
+  line-height: 1.2;
+  margin: 10px 0 18px;
+}
+
+.section-description {
+  color: var(--muted);
+  max-width: 650px;
+  margin-bottom: 35px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px;
+}
+
+.panel p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.principle {
+  margin-bottom: 22px;
+}
+
+.principle strong {
+  color: var(--mint);
+}
+
+.principle p {
+  margin: 4px 0;
+}
+
+.projects {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.project {
+  background: linear-gradient(145deg,#142039,#0e1728);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 24px;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  transition: .3s;
+}
+
+.project:hover {
+  transform: translateY(-7px);
+  border-color: var(--mint);
+  box-shadow: 0 15px 35px rgba(0,0,0,.25);
+}
+
+.project-number {
+  color: var(--mint);
+  font-family: "DM Mono",monospace;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.project h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+
+.project p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+.tag {
+  font-family: "DM Mono",monospace;
+  font-size: 10px;
+  padding: 5px 9px;
+  border-radius: 5px;
+  background: rgba(132,170,255,.1);
+  color: #b9c7dd;
+}
+
+.flagship {
+  background: linear-gradient(130deg,#153044,#121d36);
+  border: 1px solid rgba(99,230,194,.3);
+  border-radius: 20px;
+  padding: 35px;
+}
+
+.flagship h3 {
+  font-size: 34px;
+  margin: 10px 0;
+  letter-spacing: -2px;
+}
+
+.flagship p {
+  color: var(--muted);
+  max-width: 750px;
+}
+
+.flag-points {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.flag-point {
+  background: rgba(7,15,28,.5);
+  border: 1px solid var(--line);
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.flag-point strong {
+  display: block;
+  color: var(--mint);
+  font-size: 13px;
+}
+
+.flag-point span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+
+.skill {
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.skill h3 {
+  font-size: 15px;
+  margin: 0 0 12px;
+}
+
+.skill p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 2;
+}
+
+.experience {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 17px;
+}
+
+.role {
+  background: var(--panel);
+  padding: 23px;
+  border-left: 3px solid var(--mint);
+  border-radius: 0 12px 12px 0;
+}
+
+.role small {
+  font-family: "DM Mono",monospace;
+  color: var(--mint);
+}
+
+.role h3 {
+  font-size: 16px;
+  margin: 10px 0 5px;
+}
+
+.role p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+.contact-box {
+  background: var(--panel);
+  border: 1px solid rgba(99,230,194,.3);
+  border-radius: 20px;
+  padding: 40px;
+}
+
+.contact-box h2 {
+  font-size: clamp(35px,5vw,55px);
+  line-height: 1.2;
+  letter-spacing: -3px;
+  margin: 10px 0;
+}
+
+.contact-box p {
+  color: var(--muted);
+  max-width: 650px;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 30px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+@media(max-width:900px) {
+  .hero { grid-template-columns: 1fr; }
+  .projects { grid-template-columns: repeat(2,1fr); }
+  .skills { grid-template-columns: repeat(2,1fr); }
+  .metrics { grid-template-columns: repeat(2,1fr); }
+  .metric:nth-child(2) { border-right: 0; }
+  .metric:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .flag-points { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:600px) {
+  .container { width: calc(100% - 30px); }
+  .nav-links { gap: 12px; }
+  .nav-links a { font-size: 10px; }
+  .nav-links a:nth-child(2),
+  .nav-links a:nth-child(4) { display: none; }
+  .hero { padding-top: 55px; }
+  h1 { font-size: 55px; letter-spacing: -3px; }
+  .visual { min-height: 320px; }
+  .profile { width: 180px; height: 180px; }
+  .orbit { width: 285px; height: 285px; }
+  .projects,.about-grid,.experience { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: repeat(2,1fr); }
+  .metrics { margin-bottom: 65px; }
+  .metric { padding: 16px; }
+  .metric strong { font-size: 23px; }
+  .flagship { padding: 23px; }
+  .flagship h3 { font-size: 27px; }
+  .contact-box { padding: 25px; }
+  .socials { gap: 15px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="container nav-inner">
+  <a href="#home" class="logo">AB<span>.</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact" class="contact-link">Let's Talk ↗</a>
+  </div>
+</div>
+</nav>
+
+<main>
+
+<header class="container hero" id="home">
+
+<div>
+  <div class="status"><span class="dot"></span> Open to Data Analytics opportunities</div>
+
+  <div class="eyebrow">DATA ANALYST · BUSINESS INTELLIGENCE · AI</div>
+
+  <h1>
+    Making Data<br>
+    <span class="gradient">Make Sense.</span>
+  </h1>
+
+  <p class="lead">
+    I'm Abhishek Behal — a business-minded Data Analyst who transforms complex datasets into meaningful insights and better decisions.
+
+    I combine SQL, Python, Excel and Power BI with business understanding to solve problems and uncover opportunities.
+  </p>
+
+  <div class="buttons">
+    <a href="#projects" class="btn primary">Explore My Work ↘</a>
+    <a href="Resume-Abhishek_Behal.pdf" target="_blank" class="btn secondary">View Resume ↗</a>
+  </div>
+
+  <div class="socials">
+    <a href="https://github.com/AbhishekBehal" target="_blank">GitHub ↗</a>
+    <a href="https://www.linkedin.com/in/abhishek-behal-368176186" target="_blank">LinkedIn ↗</a>
+    <a href="mailto:abhishekb.development@gmail.com">Email ↗</a>
+  </div>
+</div>
+
+<div class="visual">
+  <div class="orbit"></div>
+
+  <img src="New%20Pic.png" alt="Abhishek Behal" class="profile">
+
+  <div class="float-card card-one">
+    <strong>Insight First</strong>
+    <small>Questions → Evidence → Action</small>
+  </div>
+
+  <div class="float-card card-two">
+    <strong>SQL · Python · BI</strong>
+    <small>From data to decisions</small>
+  </div>
+</div>
+
+</header>
+
+<div class="container metrics">
+  <div class="metric">
+    <strong>7+</strong>
+    <span>Analytics projects</span>
+  </div>
+  <div class="metric">
+    <strong>5+</strong>
+    <span>Analytics tools</span>
+  </div>
+  <div class="metric">
+    <strong>50K</strong>
+    <span>Loan records analysed</span>
+  </div>
+  <div class="metric">
+    <strong>1</strong>
+    <span>AI platform in development</span>
+  </div>
+</div>
+
+<section class="container" id="about">
+
+  <div class="eyebrow">ABOUT ME</div>
+  <h2 class="section-title">Business Thinking.<br>Analytical Execution.</h2>
+
+  <p class="section-description">
+    I bring together business experience, entrepreneurial thinking and technical analytics to understand problems and create meaningful solutions.
+  </p>
+
+  <div class="about-grid">
+
+    <div class="panel">
+      <p>
+        My professional journey spans business development, customer engagement and entrepreneurship.
+
+        Running a small business taught me the importance of understanding customers, managing resources, monitoring performance and making decisions under real-world constraints.
+      </p>
+
+      <p>
+        I've developed hands-on analytical skills through projects using SQL, Python, Excel and Power BI, exploring customer behaviour, financial risk, operations and business performance.
+      </p>
+
+      <p>
+        Today, I'm extending that foundation into AI-powered Decision Intelligence.
+      </p>
+    </div>
+
+    <div class="panel">
+      <div class="principle">
+        <strong>01 · Understand the Problem</strong>
+        <p>Start with the business question, not just the dataset.</p>
+      </div>
+
+      <div class="principle">
+        <strong>02 · Discover the Evidence</strong>
+        <p>Clean, analyse and interpret information carefully.</p>
+      </div>
+
+      <div class="principle">
+        <strong>03 · Enable Better Decisions</strong>
+        <p>Translate insights into practical recommendations.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="projects">
+
+  <div class="eyebrow">SELECTED WORK</div>
+  <h2 class="section-title">Projects With a Purpose.</h2>
+
+  <p class="section-description">
+    Analytical case studies demonstrating my ability to investigate data, identify patterns and communicate business insights.
+  </p>
+
+  <div class="projects">
+
+    <article class="project">
+      <div class="project-number">01 / SQL</div>
+      <h3>Instagram User Engagement Analysis</h3>
+      <p>
+        Identified top-performing posts, hashtags and suspicious engagement patterns to understand user activity and content performance.
+      </p>
+      <div class="tags">
+        <span class="tag">SQL</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">Analytics</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-number">02 / PYTHON</div>
+      <h3>IMDb Movie Analysis</h3>
+      <p>
+        Explored more than 7,000 movies to analyse genres, ratings and runtime patterns using exploratory data analysis.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">Matplotlib</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-number">03 / RISK ANALYTICS</div>
+      <h3>Bank Loan Default Analysis</h3>
+      <p>
+        Analysed 50,000 loan records to explore borrower risk patterns and identify insights supporting lending decisions.
+      </p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Pandas</span>
+        <span class="tag">Seaborn</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-number">04 / EXCEL</div>
+      <h3>Hiring Process Analytics</h3>
+      <p>
+        Examined recruitment data to uncover workforce composition, gender representation and salary patterns.
+      </p>
+      <div class="tags">
+        <span class="tag">Excel</span>
+        <span class="tag">HR Analytics</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-number">05 / MODELLING</div>
+      <h3>Car Pricing & Profitability</h3>
+      <p>
+        Used regression techniques and structured analysis to investigate vehicle pricing and profitability factors.
+      </p>
+      <div class="tags">
+        <span class="tag">Excel</span>
+        <span class="tag">Regression</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-number">06 / OPERATIONS</div>
+      <h3>Call Volume Trend Analysis</h3>
+      <p>
+        Investigated call-volume trends to understand operational demand and support staffing decisions.
+      </p>
+      <div class="tags">
+        <span class="tag">Excel</span>
+        <span class="tag">Operations</span>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="project-number">07 / DECISION ANALYSIS</div>
+      <h3>Data-Driven Jeans Purchase</h3>
+      <p>
+        Compared products using structured criteria and market research to develop a reasoned purchase recommendation.
+      </p>
+      <div class="tags">
+        <span class="tag">Excel</span>
+        <span class="tag">Research</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="container" id="decision-scientist">
+
+  <div class="flagship">
+
+    <div class="eyebrow">FLAGSHIP PROJECT · IN DEVELOPMENT</div>
+
+    <h3>Decision Scientist</h3>
+
+    <p>
+      An AI-powered Decision Intelligence platform designed to help people understand unfamiliar datasets, ask analytical questions in natural language and receive explainable, verifiable answers.
+    </p>
+
+    <p>
+      Its engineering priorities include semantic understanding, ambiguity detection, deterministic computation, independent verification and transparent data lineage.
+    </p>
+
+    <a href="https://github.com/AbhishekBehal/Decision_Scientist_Launch"
+       target="_blank"
+       class="btn primary">
+       Explore Decision Scientist ↗
+    </a>
+
+    <div class="flag-points">
+
+      <div class="flag-point">
+        <strong>UNDERSTAND</strong>
+        <span>Dataset semantics and context</span>
+      </div>
+
+      <div class="flag-point">
+        <strong>CLARIFY</strong>
+        <span>Ambiguity and data quality</span>
+      </div>
+
+      <div class="flag-point">
+        <strong>COMPUTE</strong>
+        <span>Deterministic analytical results</span>
+      </div>
+
+      <div class="flag-point">
+        <strong>VERIFY</strong>
+        <span>Evidence and lineage</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="container" id="skills">
+
+  <div class="eyebrow">TECHNICAL TOOLKIT</div>
+  <h2 class="section-title">Tools I Use to Find the Signal.</h2>
+
+  <p class="section-description">
+    My toolkit combines programming, databases, business intelligence and reporting.
+  </p>
+
+  <div class="skills">
+
+    <div class="skill">
+      <h3>Data Analysis</h3>
+      <p>Python<br>Pandas<br>NumPy<br>Statistics</p>
+    </div>
+
+    <div class="skill">
+      <h3>Databases</h3>
+      <p>SQL<br>MySQL<br>PostgreSQL<br>Data Querying</p>
+    </div>
+
+    <div class="skill">
+      <h3>Business Intelligence</h3>
+      <p>Power BI<br>DAX<br>Data Modelling<br>Tableau</p>
+    </div>
+
+    <div class="skill">
+      <h3>Reporting</h3>
+      <p>Advanced Excel<br>PivotTables<br>Dashboards<br>Data Storytelling</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="experience">
+
+  <div class="eyebrow">MY JOURNEY</div>
+  <h2 class="section-title">Business Meets Technology.</h2>
+
+  <div class="experience">
+
+    <div class="role">
+      <small>2016 — 2019</small>
+      <h3>Business Development Executive</h3>
+      <p>Kreativan Technologies. Client engagement, business development and understanding customer requirements.</p>
+    </div>
+
+    <div class="role">
+      <small>2022 — RECENT</small>
+      <h3>Entrepreneur · Food Venture</h3>
+      <p>Managed daily operations, inventory, vendors and a four-person team, using operational tracking and Excel reporting.</p>
+    </div>
+
+    <div class="role">
+      <small>2014</small>
+      <h3>B.Tech · Electronics & Communication</h3>
+      <p>Chitkara University.</p>
+    </div>
+
+    <div class="role">
+      <small>PROFESSIONAL DEVELOPMENT</small>
+      <h3>Data Analytics Training</h3>
+      <p>Trainity Data Analytics and Coding Ninjas Data Analytics Job Bootcamp.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="container" id="contact">
+
+  <div class="contact-box">
+
+    <div class="eyebrow">LET'S CONNECT</div>
+
+    <h2>
+      Let's Turn Data Into<br>
+      <span class="gradient">Something Useful.</span>
+    </h2>
+
+    <p>
+      I'm open to Data Analyst, MIS and Business Intelligence opportunities, along with freelance analytics projects.
+
+      Have a business problem or an interesting dataset? Let's talk.
+    </p>
+
+    <div class="buttons">
+
+      <a href="mailto:abhishekb.development@gmail.com"
+         class="btn primary">
+         Get In Touch ↗
+      </a>
+
+      <a href="https://www.linkedin.com/in/abhishek-behal-368176186"
+         target="_blank"
+         class="btn secondary">
+         Connect on LinkedIn ↗
+      </a>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© <span id="year"></span> Abhishek Behal. Built with curiosity and data.</span>
+    <span>
+      <a href="https://github.com/AbhishekBehal">GitHub</a> ·
+      <a href="mailto:abhishekb.development@gmail.com">Email</a> ·
+      <a href="#home">Back to top ↑</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
